@@ -1,0 +1,22 @@
+[Unit]
+Description=Pterodactyl Wings Daemon
+Wants=network-online.target
+After=network-online.target docker.service tailscaled.service nginx.service
+Requires=docker.service tailscaled.service
+PartOf=docker.service
+StartLimitIntervalSec=180
+StartLimitBurst=30
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/etc/pterodactyl
+LimitNOFILE=4096
+TimeoutStartSec=90
+ExecStartPre=/bin/sh -c 'until ip -4 addr show dev tailscale0 2>/dev/null | grep -q "inet "; do sleep 1; done'
+ExecStart=/usr/local/bin/wings
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+{
+  "hosts": {
+    "ark-server": "100.100.100.100"
+  },
+  "grants": [
+    {
+      "src": ["autogroup:member"],
+      "dst": ["*"],
+      "ip": ["*"]
+    },
+    {
+      "src": ["autogroup:shared"],
+      "dst": ["ark-server"],
+      "ip": ["udp:7777-7778", "udp:27015"]
+    }
+  ]
+}
